@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="國中英語二上句子重組練習，支援手勢、滑鼠和觸控。">
+<meta name="application-version" content="1.6.2">
+<title>雪球句子工坊</title>
+<link rel="stylesheet" href="./styles.css?v=1.6.2">
+<script defer src="./game.js?v=1.6.2"></script>
+</head>
+<body data-screen="home">
+<main class="shell">
+  <div class="home-toolbar">
+    <div class="home-settings" role="group" aria-label="遊戲設定">
+      <button id="music-toggle" class="soft" type="button" aria-pressed="true">音樂 <span class="switch" aria-hidden="true"></span></button>
+      <button id="effects-toggle" class="soft" type="button" aria-pressed="true">音效 <span class="switch" aria-hidden="true"></span></button>
+      <button id="camera-button" class="soft dark" type="button" aria-label="手勢辨識" aria-pressed="false" hidden><span class="camera-icon" aria-hidden="true"></span><span id="camera-label">開啟手勢</span></button>
+    </div>
+    <button id="preview-toggle" class="soft dark preview-toggle" type="button" aria-controls="camera-preview" aria-expanded="true" hidden>收合視訊</button>
+    <div id="camera-preview" class="camera-preview" role="region" aria-label="手勢辨識視訊" hidden><video id="video" muted playsinline></video><canvas id="overlay" aria-hidden="true"></canvas></div>
+    <p id="camera-status" class="camera-status" role="status"></p>
+  </div>
+  <section id="home-screen" class="menu-screen home-screen" aria-labelledby="title">
+    <div class="home-content">
+      <h1 id="title">雪球句子工坊</h1>
+      <div id="home-stage" class="home-stage">
+        <button id="start-menu" class="menu-choice start-tile" type="button">START</button>
+      </div>
+    </div>
+    <small class="build-version">v1.6.2</small>
+  </section>
+
+  <section id="mode-screen" class="menu-screen" aria-labelledby="mode-title" hidden>
+    <div class="mode-content">
+      <header class="mode-heading">
+        <button id="mode-back" class="soft" type="button">回到首頁</button>
+        <h2 id="mode-title" class="menu-title" tabindex="-1">選擇模式</h2>
+      </header>
+      <div class="mode-grid">
+        <button id="practice-mode" class="mode-card practice-card" type="button" aria-labelledby="practice-label" aria-describedby="practice-description">
+          <span class="mode-art" aria-hidden="true"><span class="mode-illustration"><span class="art-pencil"></span><span class="art-tiles"><b>I</b><b>can</b></span></span></span>
+          <strong id="practice-label">練習模式</strong>
+          <span id="practice-description">依序出題，答錯會提示語序，可以再試一次。</span>
+        </button>
+        <button id="challenge-mode" class="mode-card challenge-card" type="button" aria-labelledby="challenge-label" aria-describedby="challenge-description">
+          <span class="mode-art" aria-hidden="true"><span class="mode-illustration"><span class="art-clock"></span><span class="art-stars">✦　✦</span></span></span>
+          <strong id="challenge-label">挑戰模式</strong>
+          <span id="challenge-description">題目隨機排序，每題作答一次，結算顯示分數與用時。</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="hero" class="hero" aria-label="雪球" hidden>
+    <button id="back-home" class="soft back-home" type="button" hidden>回到首頁</button>
+    <div id="round-progress" class="round-progress" hidden>
+      <p id="question-position" role="status"></p>
+      <ol id="round-stars" class="round-stars" aria-label="每題作答進度"></ol>
+    </div>
+    <div id="hero-visuals" class="hero-visuals">
+    <div id="seal-scene" class="scene-frame"><div class="scene">
+      <div aria-hidden="true">
+      <i class="flake flake-a">✦</i><i class="flake flake-b">✦</i><i class="flake flake-c">✦</i><i class="flake flake-d">✦</i>
+      <div class="mound"></div>
+      <span class="perch-paw"></span>
+      <span class="seal"><span class="tail"></span><span class="body"></span><span class="scarf"></span><span class="head"><span class="eye left"></span><span class="eye right"></span><span class="cheek left"></span><span class="cheek right"></span><span class="snout"></span></span><span class="flipper"></span></span>
+      <div class="paper-tile paper-a">is</div><div class="paper-tile paper-b">It</div>
+      </div>
+      <button id="seal-pet" class="seal-pet" type="button" aria-label="摸摸小海豹"></button>
+    </div>
+    </div>
+    </div>
+  </section>
+  <section id="board" class="board" aria-label="句子重組" hidden>
+    <div id="round-setup" class="round-setup" hidden>
+      <div class="setup-top">
+        <button id="setup-back" class="soft" type="button">回到選模式</button>
+        <div class="settings">
+          <button id="translate" class="soft" type="button" aria-pressed="false">中文 <span class="switch" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <h2 id="setup-title" class="menu-title" tabindex="-1">選擇關卡</h2>
+      <div class="level-pickers">
+        <div>
+          <span class="small-label" id="book-label">冊別</span>
+          <div class="unit-picker">
+            <button type="button" id="book" aria-expanded="false" aria-controls="book-options" aria-labelledby="book-label book"></button>
+            <div class="picker-options" id="book-options" hidden></div>
+          </div>
+        </div>
+        <div>
+          <span class="small-label" id="unit-label">單元</span>
+          <div class="unit-picker">
+            <button type="button" id="unit" aria-expanded="false" aria-controls="unit-options" aria-labelledby="unit-label unit"></button>
+            <div class="picker-options" id="unit-options" hidden></div>
+          </div>
+        </div>
+        <div>
+          <span class="small-label">回次</span>
+          <div id="practice-rounds" class="practice-rounds" role="group" aria-label="練習回次"></div>
+        </div>
+      </div>
+      <p id="round-intro" class="mode-description"></p>
+      <div id="difficulty-picker" class="difficulty-picker" hidden>
+        <div class="difficulty-options" role="group" aria-label="挑戰難度" aria-describedby="difficulty-note">
+          <button id="easy-mode" class="soft" type="button" aria-pressed="true">簡單</button>
+          <button id="hard-mode" class="soft" type="button" aria-pressed="false">困難</button>
+        </div>
+        <p id="difficulty-note" class="difficulty-note" aria-live="polite">保留原句的大小寫與標點。</p>
+      </div>
+      <div class="summary-actions">
+        <button id="untimed-toggle" class="action hint" type="button" aria-pressed="true">不限時 <span class="switch" aria-hidden="true"></span></button>
+        <button id="begin-round" class="action primary" type="button">開始作答</button>
+      </div>
+    </div>
+    <div id="round" hidden>
+      <h2 id="answer-title" tabindex="-1">你的句子</h2>
+      <p id="translation" class="translation" hidden></p>
+      <div id="answer" class="answer" aria-label="已選語塊" aria-describedby="answer-instruction"></div>
+      <p id="answer-instruction" class="visually-hidden">點選或拖曳候選語塊到作答區。</p>
+      <h2 class="bank-label">候選語塊</h2>
+      <div id="bank" class="bank" aria-label="可選語塊"></div>
+      <div class="actions">
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <button id="check" class="action primary" type="button">送出答案</button>
+      </div>
+    </div>
+    <div id="summary" class="summary" hidden>
+      <span class="victory" aria-hidden="true">✦</span>
+      <h2 id="summary-title" tabindex="-1">本回完成！</h2>
+      <p id="summary-line"></p>
+      <div id="summary-stats" class="summary-stats" hidden>
+        <strong id="summary-score"></strong>
+        <strong id="summary-time"></strong>
+      </div>
+      <div class="summary-actions"><button id="restart" class="action hint" type="button">重玩本回</button><button id="next-practice" class="action primary" type="button">下一回</button></div>
+    </div>
+  </section>
+  <p class="footnote">可點選語塊，也可拖曳插入或放回候選區。按 <kbd>C</kbd> 截圖。</p>
+  <p id="screenshot-status" class="screenshot-status" role="status"></p>
+</main>
+<div id="hand-layer" aria-hidden="true"></div>
+</body>
+</html>
